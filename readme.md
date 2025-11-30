@@ -31,19 +31,29 @@ No cell references. No formulas. Just questions.
 
 ```
 SheetSense/
-│── backend/
+│── Docs/
+│   ├── DataFlow-Indexing_diagram.png
+│   ├── DataFlow-SearchQuery_Diagram.png
+│   ├── Data_flow_Block_Diagram.jpeg
+│   ├── Design Document.pdf
+│── api/
 │   ├── main.py                # FastAPI core server
+├── src/
 │   ├── index_data.py          # Spreadsheet parsing & indexing
 │   ├── ingestion.py           # Excel ingestion helper
-│   ├── chroma_db/             # Vector DB folder (auto created)
-│   ├── data/                  # Uploaded Excel files
-│   ├── requirements.txt
-│── frontend/
+|   ├── check_data.py
+├── chroma_db/             
+|                   # Vector DB folder (auto created)
+|── data/ 
+|                   # Uploaded Excel files
+│── my-app/
 │   ├── src/
 │   │   ├── App.js             # Main React UI
 │   │   ├── App.css            # Styling
 │   ├── package.json
+│── app.py
 │── README.md
+│── requirements.txt
 │── .env.example
 ```
 
@@ -82,14 +92,13 @@ python3 -m venv venv
 **Windows**
 
 ```bash
-cd backend
 venv\Scripts\activate
 ```
 
 **Linux/Mac**
 
 ```bash
-cd backend
+
 source venv/bin/activate
 ```
 
@@ -126,7 +135,7 @@ API Runs at ➜ `http://localhost:8000`
 ### **6. Frontend Setup (React)**
 
 ```bash
-cd frontend
+cd my-app
 npm install
 npm start
 ```
@@ -141,7 +150,7 @@ Runs at ➜ `http://localhost:3000`
 
 ```bash
 python src/ingestion.py
-python index_data.py
+python src/index_data.py
 ```
 
 ---
